@@ -42,3 +42,4 @@ yarn-error.*
 
 # local Claude Code session state
 .claude/scheduled_tasks.lock
+CLAUDE.md 

@@ -1,0 +1,517 @@
+SLUMBERING - FEATURES & TECHNICAL MECHANICS
+===========================================
+An Android-only Expo app. This document summarizes what the app DOES and how
+it is computed and stored. It does not describe screen layout or the wording
+of UI text. Code identifiers, file paths, route names, storage keys and COPY
+keys are written verbatim; "Why:" lines explain design choices that are not
+obvious from the code.
+
+Last synced with the code on 2026-12-26 (includes uncommitted work in the
+working tree: dependency bumps and the fractional-minutes fix in
+normalizedMinutesToTime).
+
+---------------------------------------------------------------------------
+1. TECH STACK
+---------------------------------------------------------------------------
+- Expo SDK 57 (managed workflow, ~57.0.34), Android build target,
+  expo-dev-client. Background audio and notifications do not work in Expo
+  Go, so a development build is required.
+- React 19.2.3 / React Native 0.86.3, TypeScript in strict mode.
+- Navigation: @react-navigation/native-stack, a single stack with
+  headerShown:false.
+- State: Zustand 5 with the persist middleware, backed by AsyncStorage.
+- Schemas / validation: Zod 4. It is the single source of truth for both
+  types and runtime validation (src/lib/schemas.ts, re-exported through
+  src/types/domain.ts).
+  Why: hand-written interfaces parallel to schemas drift apart; deriving
+  types from the schema means a backup file, a persisted blob and the
+  compiler all agree on one shape.
+- Notifications: expo-notifications (real OS-level scheduling).
+- Audio: expo-audio (looping playback, background playback enabled through
+  the expo-audio plugin in app.json).
+- Backup: expo-file-system + expo-sharing (export), expo-document-picker
+  (import).
+- UI: expo-linear-gradient, @expo/vector-icons, Quicksand font
+  (500 / 600 / 700 weights only, via @expo-google-fonts/quicksand).
+- Testing: Jest + @testing-library/react-native. Every logic module under
+  features/*/logic has a co-located *.test.ts.
+- Deliberately absent: backend, network client (the only network use is the
+  sound download in section 11), Redux/MobX/React Query, OS Do Not Disturb or
+  brightness automation, i18n/locale layer, accent-color picker.
+- Language and platform: Vietnamese only and Android only. All UI text is a
+  value in src/copy/strings.ts (`COPY`), filled with `fmt()` from
+  src/copy/format.ts, which replaces {name} placeholders. Vietnamese has no
+  plural inflection, so templates carry a single form and callers never
+  branch on count for grammar.
+  Why: a locale-switching layer was built earlier and then removed; keeping a
+  single language in one module keeps copy reviewable and removes a class of
+  missing-translation bugs.
+
+---------------------------------------------------------------------------
+2. DATA MODEL AND PERSISTENCE (src/lib/schemas.ts -> src/types/domain.ts)
+---------------------------------------------------------------------------
+Two persisted Zustand stores, both `version: 1`.
+
+settingsStore (storage key `slumbering.settings.v2`):
+  hasOnboarded: boolean
+  profile.displayName: string
+  theme: 'light' | 'dark'                  (default 'dark')
+  textSize: 'small' | 'medium' | 'large'   (scales 0.92 / 1 / 1.15,
+                                            TEXT_SCALES in theme/typography.ts)
+  bedtime / wakeTime: "HH:mm"              (defaults 23:00 / 07:00)
+  reminders: { setGoals:{enabled,time}, checkIn:{enabled,time},
+               windDown:{enabled} }
+    The wind-down time is never stored; it is derived (section 9).
+  suggestedGoals: { bedtime[], windDown[], relaxation[] }
+    A per-user editable bank. COPY.suggestedGoalsDefaults seeds it on first
+    install only and is not consulted afterwards.
+  celebratedAchievementIds: string[]
+    Which unlocks already showed their celebration modal (section 5).
+
+recordsStore (storage key `slumbering.nightRecords.v2`):
+  records: Record<"yyyy-mm-dd", NightRecord>
+  NightRecord = {
+    date,
+    goals: NightGoal[]               each { goalId, label, category,
+                                           achieved: boolean | null },
+    goalsSetAt, checkInCompletedAt   (ISO timestamp or null),
+    source: 'normal' | 'backfilled',
+    plannedBedtime / plannedWakeTime: "HH:mm" | null
+                                     (snapshot of settings when goals were set),
+    sleepConfirmation: 'asPlanned' | 'reportedDifferent' | null,
+    actualBedtime / actualWakeTime: "HH:mm" | null
+                                     (only set when 'reportedDifferent')
+  }
+  A night counts as "checked in" when checkInCompletedAt is non-null
+  (`checkedInRecords` in journey/logic/shared.ts).
+
+Hydration safety: both stores use custom `merge` functions that re-validate
+the persisted blob with the Zod schema on every rehydrate. A corrupt or
+partial blob falls back to defaults (settings) or the empty map (records)
+instead of spreading invalid data into live state. `hasHydrated` flags gate
+first paint in AppShell.
+  Why: AsyncStorage content is untrusted after app upgrades, crashes during
+  writes or manual restores; failing closed to defaults is better than a
+  crash loop or silently invalid state.
+
+Storage keys (src/store/persist.ts):
+  settingsV2 / recordsV2   zustand-enveloped ({"state":..., "version":N})
+  settingsLegacyV1 / recordsLegacyV1   old bare-JSON keys from before the
+                           rebuild
+  migrationDone            sentinel for the one-time legacy migration
+  Why separate keys: the persist envelope differs from the legacy bare JSON,
+  so pointing persist at the legacy key would silently fail to hydrate a
+  returning user's data.
+
+Legacy migration (store/migrateLegacyStorage.ts): runs once, idempotent.
+- Reads the legacy blobs, translates them (`translateLegacySettings`,
+  `translateLegacyRecords`), validates with Zod, drops malformed records, and
+  restores into both stores.
+- Seeds `celebratedAchievementIds` with every currently-true celebratable
+  unlock, so existing users are not flooded with celebration modals for
+  things they already earned.
+- Fresh installs just set the sentinel.
+  Why a dedicated `migrationDone` sentinel instead of "does settingsV2
+  exist": persist writes a default blob to settingsV2 as soon as any set()
+  runs (even the hasHydrated update), which can race ahead of the check and
+  make migration look already done. Only migrateLegacyStorage writes the
+  sentinel.
+  AppShell waits for migration before syncing reminders, otherwise
+  notifications would be scheduled against stale defaults.
+
+---------------------------------------------------------------------------
+3. GOALS AND CHECK-IN FLOW
+---------------------------------------------------------------------------
+- Goal categories: bedtime | windDown | relaxation | custom.
+- looksLikeUnhealthyBedtime(category, text) (features/goals/logic): for
+  bedtime/custom goals, a regex flags text naming an hour in 12-4:59 am. A
+  negative lookbehind stops the minutes part of "11:12am" from being read as
+  the hour "12am". It is non-blocking: the user can always save.
+  Why: warn, never prevent. The tone rule is permission-giving and the user
+  retains control.
+- Editing the suggestion bank writes back to settings.suggestedGoals (global,
+  persisted). Renaming a goal inside AddPastRecord is deliberately a local
+  copy only and never touches suggestedGoals.
+- Open record: findOpenRecord(records, today) returns today's record if it
+  has goals but no check-in, otherwise yesterday's under the same condition.
+  It looks back exactly one day.
+  Why: goals set in the evening are checked in the next morning, so an open
+  record may sit under yesterday's date key. A longer look-back would let a
+  skipped check-in linger indefinitely.
+- Daily stage: computeDailyStage -> 'checkInDue' if an open record exists,
+  otherwise 'noGoalsSet'. After check-in the stage returns to 'noGoalsSet'
+  so the Home CTA immediately offers to plan the next night.
+- Check-in unlock: isCheckInReady requires the goals to have been set on a
+  different calendar day AND local time at or past CHECKIN_UNLOCK_HOUR (=3,
+  lib/dateMath.ts). This gates only the Home CTA; it does not change which
+  date a record belongs to.
+  Why: the night should actually happen before the app asks how it went.
+- Sleep pickers (features/checkin/logic/checkInGate.ts):
+  shouldShowSleepPickers(hasPlannedSchedule, existingConfirmation) is true
+  only when a planned schedule exists and no confirmation is recorded yet.
+  There is no yes/no gate: the bedtime/wake pickers appear pre-filled from the
+  plan and the user either confirms or edits them.
+  deriveSleepConfirmation(planned..., actual...) returns 'asPlanned' only when
+  both fields are untouched, otherwise 'reportedDifferent'.
+- Delta classification (deltaClassification.ts):
+  - SLEEP_TIME_TOLERANCE_MINUTES = 15.
+  - classifySleepSchedule compares clock-time deviation of bedtime and wake
+    time via signedMinutesDelta (wrap-safe, range (-720,720]). Within
+    tolerance on both ends -> 'onPlan'. Otherwise it is classified by the
+    duration delta (wake delta minus bedtime delta). If duration is
+    unchanged but the whole schedule shifted (for example both +2h), a later
+    bedtime counts as 'shorterThanPlanned'.
+    Why: comparing durations alone would call a fully shifted schedule "on
+    plan"; treating a later bedtime as the worse direction matches the app's
+    "earlier is better" framing.
+  - Feedback text is chosen per comparison bucket with pickFromPool, seeded
+    by date.
+- Check-in result: goal answers are saved, the record gets
+  checkInCompletedAt, sleepConfirmation and actual times. Then
+  detectNewlyUnlocked decides whether to show the celebration modal; a toast
+  (pickCheckInToast, tiered full / partial / none from the moon phase) is
+  shown after the modal closes. A fully achieved night gets a dismissible
+  5-second toast.
+- Backfill (AddPastRecord, presented as a modal): same NightRecord shape with
+  source:'backfilled'. Backfilled nights are excluded from streaks and
+  steadyRhythm (sections 4 and 5). The date is typed as DD/MM/YY and parsed
+  by parseDDMMYY (section 13).
+
+---------------------------------------------------------------------------
+4. STREAKS AND MILESTONES (features/journey/logic)
+---------------------------------------------------------------------------
+- isFullyAchieved(record): at least one goal and every goal achieved === true.
+- computeStreak(records): consecutive fully-achieved, checked-in,
+  non-backfilled days counting back from today. If today is not checked in
+  yet, counting starts from yesterday so an open "today" does not break an
+  existing streak. A calendar gap, a partial night or a backfilled night all
+  break it.
+  Why backfilled nights break it: a streak is a real-time habit signal and
+  must not be extendable retroactively.
+- computeLongestStreak / longestStreakInRecords: all-time longest run of
+  consecutive fully-achieved nights (backfilled excluded). The latter takes a
+  plain array so callers can scope it to any slice.
+- Moon phase (getMoonPhase): 'full' if all goals achieved, 'crescent' if some,
+  'new' if none or no goals. nightCompletion gives the 0..1 fraction.
+- Two separate cumulative counters. They are never merged:
+  - Major milestones: count of fully-achieved nights, cumulative, not
+    necessarily consecutive. MAJOR_MILESTONES = [5, 10, 25, 50, 100, 365].
+    Used for companion messages, the Journey timeline and the "next
+    milestone" cue (nearestMilestoneProgress). NOT part of the
+    celebration/badge system.
+  - Engagement milestones: count of nights with at least one goal achieved,
+    cumulative. Fixed ENGAGEMENT_MILESTONES_FIXED = [1,5,10,20,30,40,50],
+    then every 50 (isEngagementMilestoneThreshold). These DO trigger
+    celebrations.
+  Why two counters: "fully achieved" rewards perfection, "any goal" rewards
+  showing up. Keeping both lets the app celebrate engagement frequently
+  without making the perfection milestones feel like the only success.
+- Streak bands for companion messages: 3-6, 7-29, 30+ (STREAK_BAND_*).
+- Journey data: buildJourneyEntries (nights plus milestone entries,
+  newest first), lastSevenNights, recordsInLastSevenDays,
+  computeAllTimeStats (nightsLogged, successfulNights, successRate,
+  longestStreak). Badges are shown in their own section, not in the timeline.
+
+---------------------------------------------------------------------------
+5. ACHIEVEMENTS / BADGES (features/achievements)
+---------------------------------------------------------------------------
+Seven fixed badges defined once in badges.ts. computeBadgeUnlocks evaluates
+each as a pure, once-ever unlock date over the full history. Thresholds are
+named constants in badges.ts.
+
+  firstStep    - date of the first check-in.
+  fullWeek     - first date a run of FULL_WEEK_STREAK_THRESHOLD (7)
+                 calendar-consecutive checked-in nights each had at least one
+                 goal achieved (not full achievement). Uses
+                 forwardConsecutiveAchievedLengths, which skips backfilled
+                 nights.
+  oneMonth     - the ONE_MONTH_NIGHTS_THRESHOLD (30)th checked-in night,
+                 cumulative, not consecutive.
+  welcomeBack  - first gap of WELCOME_BACK_GAP_DAYS (5) days or more between
+                 two consecutive check-ins.
+                 Why 5 and not the companion's 3: this is a once-ever
+                 celebration, while the companion message threshold
+                 (RETURNING_GAP_DAYS = 3) switches a daily message pool.
+                 They are intentionally different; do not unify them.
+  goGetter     - running total of achieved goals reaches
+                 GO_GETTER_GOALS_THRESHOLD (50).
+  fullNight    - FULL_NIGHT_NIGHTS_THRESHOLD (10) nights, not necessarily
+                 consecutive, whose sleepDurationMinutes is at least
+                 FULL_NIGHT_MINUTES_THRESHOLD (480 = 8 hours).
+  steadyRhythm - first run of STEADY_RHYTHM_WINDOW_DAYS (14)
+                 calendar-consecutive, non-backfilled nights whose
+                 bedtimes all lie within STEADY_RHYTHM_TOLERANCE_MINUTES (30)
+                 of that window's own average. Bedtimes pass through
+                 normalizeBedtimeMinutes so averages around midnight work.
+                 Any unconfirmed night in the window disqualifies it.
+
+sleepDurationMinutes(record) (journey/logic/duration.ts): actual times when
+'reportedDifferent', planned times when 'asPlanned', otherwise null.
+
+Celebration gating (celebrationGating.ts):
+- computeCelebratableUnlocks = engagement milestones + badges only. Major
+  (fully-achieved) milestones are excluded by design.
+- detectNewlyUnlocked(records, celebratedIds, today) keeps only unlocks dated
+  today that are not in celebratedAchievementIds. Anything older still shows
+  quietly in the Journey timeline.
+  Why: without the "dated today" rule, the first run after shipping the
+  feature would re-scan all history and fire every already-crossed threshold
+  at once. Together with the migration seeding in section 2, existing users
+  only see genuinely new unlocks.
+
+---------------------------------------------------------------------------
+6. COMPANION MESSAGES (features/companion-messages/logic/pickMessage.ts)
+---------------------------------------------------------------------------
+computeCompanionMessage evaluates a strict priority chain on every load. Each
+branch draws from a date-seeded pool (section 12), with an `exclude`
+argument so the same line is not repeated on consecutive days:
+  1. First-time user (no check-ins).
+  2. Returning: RETURNING_GAP_DAYS (3) or more days since the last check-in.
+  3. A major milestone reached today (fully-achieved count in
+     MAJOR_MILESTONES and the last check-in was today).
+  4. Streak band: 30+ / 7-29 / 3-6.
+  5. Fallback from the last night's outcome (all / partial / none achieved),
+     only while dailyStage === 'noGoalsSet'.
+  6. Default encouragement pool.
+computeGreeting is simpler: first time -> welcome, 3+ days away -> welcome
+back, otherwise a time-of-day greeting from getGreetingPeriod.
+computeTodaysActionState picks among newUser / beforeGoals /
+afterGoalsSameDay / beforeCheckInNextDay for a separate date-seeded
+"today's action" pool.
+
+---------------------------------------------------------------------------
+7. BEDTIME ANALYTICS (features/bedtime/logic)
+---------------------------------------------------------------------------
+- Windows: series are built for a real calendar week (Monday to Sunday) or
+  calendar month containing an anchor date (`windowDates`, BedtimePeriod =
+  'week' | 'month'). periodNavigation.ts provides periodView (range, label,
+  canGoNext), prevAnchor and nextAnchor; canGoNext is false once the visible
+  range contains today, so there is no future to page into.
+- series.ts builds bedtime, wake time and duration series
+  (buildBedtimeSeries / buildWakeSeries / buildDurationSeries). A night
+  contributes only if it is checked in AND sleepConfirmation is non-null
+  (actual times for 'reportedDifferent', planned for 'asPlanned'). The same
+  gate is used everywhere (duration.ts, badgeUnlocks).
+  averageMinutes rounds to whole minutes.
+- Midnight handling: bedtimes go through normalizeBedtimeMinutes /
+  normalizedMinutesToTime (lib/dateMath.ts). Any time before noon is shifted
+  +24h before averaging or computing variance, so 23:30 and 00:15 are 45
+  minutes apart instead of ~23 hours. normalizedMinutesToTime now rounds
+  fractional input because chart axis midpoints can be fractional; the graphs
+  (LineGraph, DurationBarGraph) also round their axis ticks.
+- Regularity (regularity.ts): population standard deviation of a series,
+  bucketed by constants into band ids (labels come from
+  COPY.bedtime.regularity):
+    verySteady     SD <= 30 min   (HIGH_REGULARITY_MAX_MINUTES)
+    fairlySteady   SD <= 60 min   (MODERATE_REGULARITY_MAX_MINUTES)
+    aBitVariable   SD <= 90 min   (IRREGULAR_MAX_MINUTES)
+    quiteVariable  SD >  90 min
+  Result is null with fewer than 2 confirmed nights.
+  Why: this is only a proxy for a true Sleep Regularity Index, which needs
+  continuous sleep/wake epoch data that the app does not collect.
+- Recommendation (recommendations.ts): exactly one tip, first match wins:
+    1. average duration < RECOMMENDED_DURATION_MINUTES (8h)  -> 'duration'
+    2. bedtime OR wake regularity is aBitVariable / quiteVariable
+                                                              -> 'regularity'
+    3. average bedtime later than target by more than
+       LATE_THRESHOLD_MINUTES (30, in normalized minutes)     -> 'bedtime'
+    4. average wake time later than target by more than 30    -> 'wakeUp'
+    5. otherwise                                              -> 'tips'
+  Within a category, pickWithinCategory picks a date-seeded line and excludes
+  yesterday's pick.
+  Why only one tip: a single focused suggestion is easier to act on than a
+  list, and fits the non-judgmental tone.
+- Schedule-change warnings (scheduleWarnings.ts), used by the Home schedule
+  panel (BedtimeSchedulePanel) when bedtime/wake time are edited:
+    isLateBedtime: bedtime hour < LATE_BEDTIME_MAX_HOUR (5), i.e. 00:00-04:59
+    isShortSleepDuration: planned sleep < SHORT_SLEEP_MAX_MINUTES (6h)
+  getScheduleWarningMessage returns a late / short / combined message, or null
+  when the change should simply be applied. Non-blocking, same principle as
+  looksLikeUnhealthyBedtime.
+
+---------------------------------------------------------------------------
+8. STRONGEST GOAL CATEGORY (features/journey/logic/strongestCategory.ts)
+---------------------------------------------------------------------------
+strongestCategoryFor computes achieved/total per category over a set of
+records. The highest rate wins; ties resolve by the fixed order bedtime >
+windDown > relaxation > custom; null if there were no goals. The Home
+JourneyPreviewCard scopes it to the last 7 days with recordsInLastSevenDays.
+
+---------------------------------------------------------------------------
+9. NOTIFICATIONS (features/notifications) - real OS-level scheduling
+---------------------------------------------------------------------------
+- permissions.ts: ensureNotificationPermission() asks if needed;
+  hasNotificationPermission() only checks and never prompts.
+- handlers.ts: registerNotificationHandler() is called once at module scope
+  in App.tsx.
+- scheduler.ts: scheduleDailyReminder() / cancelReminder(), keyed by fixed
+  identifiers REMINDER_IDS ('reminder-setGoals', 'reminder-checkIn',
+  'reminder-windDown'). Rescheduling is cancel-then-schedule with the same id.
+  Why fixed ids: no notification id is ever persisted in settings, because
+  such a device-local value would leak into exported backups and be
+  meaningless after a restore on another device.
+- sync.ts: syncReminderSchedules(settings) reconciles all three reminders in
+  parallel: schedule when enabled, cancel when disabled. Each reminder
+  swallows its own errors (best effort), so a scheduling failure cannot crash
+  the app. The wind-down time is derived each sync by computeWindDownTime
+  (preferences.ts): bedtime minus 10 minutes, wrapping past midnight.
+- Wiring: AppShell runs the sync in an effect over reminders/bedtime, but only
+  when permission is already granted and migration has finished. The actual
+  permission prompt comes only from the toggle in RemindersSection (a user
+  gesture); if denied, the toggle reverts and a toast explains.
+  Why: requesting permission out of context at launch has a lower grant rate
+  and feels intrusive; tying it to the user's own toggle is also consistent
+  with the permission-giving tone.
+- app.json declares the expo-notifications plugin.
+
+---------------------------------------------------------------------------
+10. BACKUP / RESTORE (features/backup/logic)
+---------------------------------------------------------------------------
+- Export (exportBackup.ts): serializes { exportedAt, settings, records } to
+  JSON, writes it into the cache directory (expo-file-system File/Paths) and
+  opens the OS share sheet. File name: slumbering-backup-<yyyy-mm-dd>.json.
+- Import (importBackup.ts): expo-document-picker limited to
+  application/json -> JSON.parse (failure: 'invalidJson') ->
+  BackupPayloadSchema.safeParse (failure: 'invalidShape') -> typed payload.
+  confirmDestructiveImport() wraps a native Alert, isolated so it can be
+  mocked in tests, and resolves to a boolean once the user answers (so the UI
+  can keep a busy state for the dialog's whole lifetime). Only on explicit
+  confirmation are both stores fully overwritten.
+  Why all-or-nothing: partial or merged restores risk inconsistent state
+  (for example records that disagree with the settings snapshot); rejecting
+  on any mismatch is safer and easier to reason about.
+
+---------------------------------------------------------------------------
+11. SOUND (features/sound, screen: Sound tab)
+---------------------------------------------------------------------------
+- Catalog (catalog.ts): three sets (SOUND_SETS: meditation, colorNoise,
+  ambient), eight looping tracks (SoundId, SOUND_TRACKS): two body-scan
+  meditations, white/pink/brown noise, rain/forest/beach. Display names are
+  not in the catalog; they live in COPY.sound keyed by SoundId.
+- Cover art is bundled (literal require() paths, which Metro needs). Audio is
+  NOT bundled.
+  Why: eight mp3s would bloat the APK. They are excluded from EAS builds
+  through .easignore (assets/audio-source/ holds the masters).
+- Hosting: each track has a remoteFile that must be a bare filename, because
+  GitHub Release assets are a flat list. remoteAudioUrl(id, baseUrl) joins it
+  to `expo.extra.soundAssetBaseUrl` from app.json, read by
+  getSoundAssetBaseUrl() (config.ts). An empty base URL makes the UI show an
+  "unavailable" toast rather than attempt a download
+  (SoundBaseUrlNotConfiguredError).
+- Download cache (logic/audioCache.ts):
+  - Files live in Paths.document/sounds as <SoundId>.mp3. The document
+    directory is used rather than cache because the OS does not evict it, so
+    a track downloaded once stays available offline.
+  - ensureAudioDownloaded(id, baseUrl) returns a local file URI, downloading
+    if needed. A file is valid only if it is larger than MIN_VALID_BYTES (1 KB)
+    and does not start with an HTML tag (looksLikeHtml sniffs the first 20
+    bytes), because a misconfigured host or redirect can return an HTML page
+    far larger than 1 KB. An invalid download is deleted and an error thrown.
+  - scanDownloadedSounds() seeds the "downloaded" indicators at startup.
+  - deleteAllDownloads() exists for future or debug use and is not wired to UI.
+- Player (SoundPlayerProvider, mounted in App.tsx inside ToastProvider):
+  - One imperative createAudioPlayer for the whole app (not the
+    component-scoped hook), with loop = true. It therefore survives tab
+    switches and continues in the background.
+  - setAudioModeAsync with playsInSilentMode, shouldPlayInBackground and
+    interruptionMode 'doNotMix', which is what enables lock-screen and
+    notification transport controls. Background playback is also enabled by
+    the expo-audio plugin (enableBackgroundPlayback) in app.json.
+  - playTrack(id): tapping the current track toggles play/pause; tapping
+    another track downloads it if needed and then plays it. Only one download
+    runs at a time (taps are ignored while downloading). Every first tap goes
+    through ensureAudioDownloaded even for tracks marked downloaded.
+    Why: it re-validates the cached file each time, so a corrupt file (for
+    example an HTML page saved earlier) heals itself on the next tap instead
+    of staying silently unplayable.
+  - Failures show a toast: downloadUnavailable (no base URL) or
+    downloadFailed.
+- MiniPlayer shows the current track above the BottomTabBar on the Sound
+  screen once a track has been chosen.
+
+---------------------------------------------------------------------------
+12. DATE-SEEDED DETERMINISM (lib/dateSeed.ts)
+---------------------------------------------------------------------------
+hashString(seed): rolling hash (hash*31 + charCode, unsigned 32-bit).
+pickFromPool(pool, seed, exclude?): index = hash(seed) % candidates.length,
+where `exclude` is filtered out first when the pool has more than one entry.
+Used everywhere content should vary by day yet stay stable within a day and
+be unit-testable (same date + same state -> same output, asserted in tests).
+  Why: true randomness would change the message on every re-render and make
+  tests flaky; a date seed gives variety without either problem.
+
+---------------------------------------------------------------------------
+13. DATE / TIME PRIMITIVES (lib/dateMath.ts)
+---------------------------------------------------------------------------
+- Date keys are "yyyy-mm-dd" strings: toDateKey, todayKey, addDays,
+  addMonths, startOfWeek (Monday), startOfMonth, endOfMonth, datesInRange,
+  daysBetween (UTC epoch-day arithmetic, so DST cannot skew it),
+  formatFriendlyDate.
+- Time: parseTimeToMinutes, formatClockTime, minutesBetween(start, end)
+  (wraps past midnight when end < start), signedMinutesDelta (shortest signed
+  distance on a 24h clock, range (-720, 720]).
+- Bedtime math: normalizeBedtimeMinutes / normalizedMinutesToTime (section 7).
+  Rule: bedtime math that can cross midnight must use these helpers.
+- getGreetingPeriod: morning < 12:00, afternoon < 18:00, otherwise evening.
+- CHECKIN_UNLOCK_HOUR (3) and isPastCheckInUnlockHour.
+- toDDMMYY / parseDDMMYY: manual date entry in AddPastRecord; two-digit years
+  are read as 2000+yy and validated against the real number of days in the
+  month.
+
+---------------------------------------------------------------------------
+14. NAVIGATION AND UI SHELL
+---------------------------------------------------------------------------
+- One native stack, headerShown:false. Routes (navigation.types.ts): Home,
+  GoalPicker({mode:'create'|'edit', date?}), TonightConfirmation({goals,
+  date?}), CheckIn, Journey, AddPastRecord({date?}) (the only route with
+  presentation:'modal'), Settings, Bedtime, Sound.
+- Home, Journey, Bedtime and Sound are the four tabs, rendered by
+  BottomTabBar, which calls navigate() between sibling routes on the same
+  stack. Settings is reached from the top bar.
+  Why no tab-navigator dependency: the app needs one persistent bar and
+  simple back semantics; building it on the existing stack avoids a second
+  navigator and its state.
+- Back behaviour: BackRow on non-tab screens navigates to Home, except
+  AddPastRecord, which uses goBack() because it has a single entry point.
+  AppShell also overrides the Android hardware back button: from any screen
+  other than Home it calls navigate('Home') (collapsing to the existing Home
+  instance rather than pushing a duplicate); on Home it falls through and
+  exits the app.
+- Onboarding is not a route. AppShell renders OnboardingScreen while
+  settings.hasOnboarded is false (four steps: orient, daily actions, feature
+  map, name/theme). It is one-way; there is no re-entry from Settings.
+- AppShell renders an empty background until both stores are hydrated and
+  migration has finished, avoiding a flash of default state.
+- Shared UI: ModalScrim (centered card dialogs built on RN Modal so they cover
+  the status and tab bars; used by badge info, celebration), ToastProvider
+  (showToast with optional dismissible/duration), ScreenContainer (takes an
+  `overlay` slot used for the tab bar and MiniPlayer).
+- Theme (src/theme): tokens plus ThemeProvider with light/dark and textScale.
+  The CTA gradient and the "night" card surface (bedtime/sleep panels) are
+  fixed theme tokens that do not vary with theme or accent. The accent colour
+  is fixed (no picker). In light theme the active tab uses `blush` because
+  `accent` equals the high-emphasis text colour there and would not stand out.
+  Fonts are Quicksand 500/600/700 only.
+
+---------------------------------------------------------------------------
+15. CONVENTIONS (summary of CLAUDE.md)
+---------------------------------------------------------------------------
+- Screens are thin. Domain rules live in pure
+  src/features/<domain>/logic/*.ts modules (no React, no AsyncStorage), each
+  with a co-located *.test.ts.
+- Domain rules use named constants (tolerances, thresholds, gap days), never
+  magic numbers.
+- Tone: sentence case, no emoji, short and permission-giving. A missed goal is
+  never framed as failure.
+- Before completing a change, run: npm run typecheck, npm run lint, npm test.
+
+---------------------------------------------------------------------------
+16. KNOWN GAPS / INTENTIONALLY OUT OF SCOPE
+---------------------------------------------------------------------------
+- No way back into onboarding once completed.
+- No cloud backup sync (Dropbox etc.); backup is a manual JSON file.
+- No i18n layer by design (Vietnamese only).
+- Sound hosting depends on an external GitHub Release; offline first play of
+  an uncached track fails with a toast.
+- Documentation mismatch: CLAUDE.md mentions a "2am cutoff", but the code uses
+  CHECKIN_UNLOCK_HOUR = 3 (lib/dateMath.ts). This document follows the code.

@@ -19,7 +19,8 @@ interface Props {
 const AXIS_LABEL_WIDTH = 42;
 
 function formatDuration(minutes: number): string {
-  return fmt(COPY.bedtime.graph.duration, { hours: Math.floor(minutes / 60), minutes: minutes % 60 });
+  const whole = Math.round(minutes); // axis midpoint can be fractional
+  return fmt(COPY.bedtime.graph.duration, { hours: Math.floor(whole / 60), minutes: whole % 60 });
 }
 
 export function DurationBarGraph({ series, targetMinutes, averageMinutes, height = 120, color }: Props) {

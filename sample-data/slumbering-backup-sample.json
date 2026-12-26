@@ -1,0 +1,1359 @@
+{
+  "exportedAt": "2026-12-20T03:00:00.000Z",
+  "settings": {
+    "hasOnboarded": true,
+    "profile": {
+      "displayName": ""
+    },
+    "theme": "dark",
+    "textSize": "medium",
+    "bedtime": "23:30",
+    "wakeTime": "06:30",
+    "reminders": {
+      "setGoals": {
+        "enabled": true,
+        "time": "21:00"
+      },
+      "checkIn": {
+        "enabled": true,
+        "time": "08:00"
+      },
+      "windDown": {
+        "enabled": true
+      }
+    },
+    "suggestedGoals": {
+      "bedtime": [
+        "Đi ngủ trước 23:30",
+        "Lên giường vào 23:15",
+        "Thức dậy lúc 6:30"
+      ],
+      "windDown": [
+        "Tắt toàn bộ thiết bị điện tử 30 phút trước khi đi ngủ",
+        "Đọc 10 trang sách trước khi ngủ"
+      ],
+      "relaxation": [
+        "Tập giãn cơ 10 phút trước khi ngủ",
+        "Tập hít thở hoặc thiền định trong 5 phút trước khi đi ngủ"
+      ]
+    },
+    "celebratedAchievementIds": [
+      "engagement-1",
+      "engagement-5",
+      "engagement-10",
+      "engagement-20",
+      "engagement-30",
+      "badge-firstStep",
+      "badge-oneMonth",
+      "badge-goGetter"
+    ]
+  },
+  "records": {
+    "2026-10-27": {
+      "date": "2026-10-27",
+      "goals": [
+        {
+          "goalId": "goal_mjaeswzk_1",
+          "label": "Thức dậy lúc 6:30",
+          "category": "bedtime",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaeswzl_2",
+          "label": "Không xem điện thoại trên giường",
+          "category": "custom",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaeswzm_3",
+          "label": "Đọc 10 trang sách trước khi ngủ",
+          "category": "windDown",
+          "achieved": true
+        }
+      ],
+      "goalsSetAt": "2026-10-27T13:50:00.000Z",
+      "checkInCompletedAt": "2026-10-27T23:43:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "23:12",
+      "actualWakeTime": "06:33"
+    },
+    "2026-10-28": {
+      "date": "2026-10-28",
+      "goals": [
+        {
+          "goalId": "goal_mjaesxrc_4",
+          "label": "Đi ngủ trước 23:30",
+          "category": "bedtime",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaesxrd_5",
+          "label": "Không xem điện thoại trên giường",
+          "category": "custom",
+          "achieved": true
+        }
+      ],
+      "goalsSetAt": "2026-10-28T13:51:00.000Z",
+      "checkInCompletedAt": "2026-10-29T00:24:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "23:27",
+      "actualWakeTime": "06:30"
+    },
+    "2026-10-29": {
+      "date": "2026-10-29",
+      "goals": [
+        {
+          "goalId": "goal_mjaesyj4_6",
+          "label": "Lên giường vào 23:15",
+          "category": "bedtime",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaesyj5_7",
+          "label": "Uống một cốc nước ấm",
+          "category": "custom",
+          "achieved": true
+        }
+      ],
+      "goalsSetAt": "2026-10-29T14:40:00.000Z",
+      "checkInCompletedAt": "2026-10-29T23:35:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "asPlanned",
+      "actualBedtime": "23:30",
+      "actualWakeTime": "06:30"
+    },
+    "2026-10-30": {
+      "date": "2026-10-30",
+      "goals": [
+        {
+          "goalId": "goal_mjaeszaw_8",
+          "label": "Đi ngủ trước 23:30",
+          "category": "bedtime",
+          "achieved": false
+        },
+        {
+          "goalId": "goal_mjaeszax_9",
+          "label": "Thức dậy lúc 6:30",
+          "category": "bedtime",
+          "achieved": false
+        },
+        {
+          "goalId": "goal_mjaeszay_a",
+          "label": "Lên giường vào 23:15",
+          "category": "bedtime",
+          "achieved": true
+        }
+      ],
+      "goalsSetAt": "2026-11-02T02:46:00.000Z",
+      "checkInCompletedAt": "2026-11-02T02:46:00.000Z",
+      "source": "backfilled",
+      "plannedBedtime": null,
+      "plannedWakeTime": null,
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "00:17",
+      "actualWakeTime": "07:45"
+    },
+    "2026-10-31": {
+      "date": "2026-10-31",
+      "goals": [
+        {
+          "goalId": "goal_mjaet02o_b",
+          "label": "Thức dậy lúc 6:30",
+          "category": "bedtime",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaet02p_c",
+          "label": "Uống một cốc nước ấm",
+          "category": "custom",
+          "achieved": true
+        }
+      ],
+      "goalsSetAt": "2026-10-31T14:08:00.000Z",
+      "checkInCompletedAt": "2026-11-01T01:46:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "00:17",
+      "actualWakeTime": "08:09"
+    },
+    "2026-11-01": {
+      "date": "2026-11-01",
+      "goals": [
+        {
+          "goalId": "goal_mjaet0ug_d",
+          "label": "Thức dậy lúc 6:30",
+          "category": "bedtime",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaet0uh_e",
+          "label": "Không uống cà phê sau 15:00",
+          "category": "windDown",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaet0ui_f",
+          "label": "Viết nhật ký 5 phút",
+          "category": "relaxation",
+          "achieved": true
+        }
+      ],
+      "goalsSetAt": "2026-11-01T14:31:00.000Z",
+      "checkInCompletedAt": "2026-11-02T00:06:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "23:30",
+      "actualWakeTime": "06:26"
+    },
+    "2026-11-03": {
+      "date": "2026-11-03",
+      "goals": [
+        {
+          "goalId": "goal_mjaet2e0_g",
+          "label": "Đi ngủ trước 23:30",
+          "category": "bedtime",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaet2e1_h",
+          "label": "Lên giường vào 23:15",
+          "category": "bedtime",
+          "achieved": false
+        }
+      ],
+      "goalsSetAt": "2026-11-03T14:41:00.000Z",
+      "checkInCompletedAt": "2026-11-03T23:49:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "asPlanned",
+      "actualBedtime": "23:30",
+      "actualWakeTime": "06:30"
+    },
+    "2026-11-04": {
+      "date": "2026-11-04",
+      "goals": [
+        {
+          "goalId": "goal_mjaet35s_i",
+          "label": "Đi ngủ trước 23:30",
+          "category": "bedtime",
+          "achieved": false
+        },
+        {
+          "goalId": "goal_mjaet35t_j",
+          "label": "Không uống cà phê sau 15:00",
+          "category": "windDown",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaet35u_k",
+          "label": "Tập hít thở hoặc thiền định trong 5 phút trước khi đi ngủ",
+          "category": "relaxation",
+          "achieved": false
+        }
+      ],
+      "goalsSetAt": "2026-11-04T15:14:00.000Z",
+      "checkInCompletedAt": "2026-11-04T23:55:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "asPlanned",
+      "actualBedtime": "23:30",
+      "actualWakeTime": "06:30"
+    },
+    "2026-11-05": {
+      "date": "2026-11-05",
+      "goals": [
+        {
+          "goalId": "goal_mjaet3xk_l",
+          "label": "Tắt toàn bộ thiết bị điện tử 30 phút trước khi đi ngủ",
+          "category": "windDown",
+          "achieved": false
+        },
+        {
+          "goalId": "goal_mjaet3xl_m",
+          "label": "Không uống cà phê sau 15:00",
+          "category": "windDown",
+          "achieved": false
+        }
+      ],
+      "goalsSetAt": "2026-11-06T04:10:00.000Z",
+      "checkInCompletedAt": "2026-11-06T04:10:00.000Z",
+      "source": "backfilled",
+      "plannedBedtime": null,
+      "plannedWakeTime": null,
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "23:27",
+      "actualWakeTime": "06:30"
+    },
+    "2026-11-06": {
+      "date": "2026-11-06",
+      "goals": [
+        {
+          "goalId": "goal_mjaet4pc_n",
+          "label": "Đi ngủ trước 23:30",
+          "category": "bedtime",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaet4pd_o",
+          "label": "Uống một cốc nước ấm",
+          "category": "custom",
+          "achieved": true
+        }
+      ],
+      "goalsSetAt": "2026-11-06T14:37:00.000Z",
+      "checkInCompletedAt": "2026-11-07T02:00:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "00:06",
+      "actualWakeTime": "08:14"
+    },
+    "2026-11-07": {
+      "date": "2026-11-07",
+      "goals": [
+        {
+          "goalId": "goal_mjaet5h4_p",
+          "label": "Dọn bàn học trước khi ngủ",
+          "category": "windDown",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaet5h5_q",
+          "label": "Tập giãn cơ 10 phút trước khi ngủ",
+          "category": "relaxation",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaet5h6_r",
+          "label": "Đọc 10 trang sách trước khi ngủ",
+          "category": "windDown",
+          "achieved": true
+        }
+      ],
+      "goalsSetAt": "2026-11-07T15:03:00.000Z",
+      "checkInCompletedAt": "2026-11-08T01:22:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "00:36",
+      "actualWakeTime": "07:59"
+    },
+    "2026-11-08": {
+      "date": "2026-11-08",
+      "goals": [
+        {
+          "goalId": "goal_mjaet68w_s",
+          "label": "Thức dậy lúc 6:30",
+          "category": "bedtime",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaet68x_t",
+          "label": "Tắt toàn bộ thiết bị điện tử 30 phút trước khi đi ngủ",
+          "category": "windDown",
+          "achieved": false
+        }
+      ],
+      "goalsSetAt": "2026-11-08T14:56:00.000Z",
+      "checkInCompletedAt": "2026-11-08T23:43:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "asPlanned",
+      "actualBedtime": "23:30",
+      "actualWakeTime": "06:30"
+    },
+    "2026-11-11": {
+      "date": "2026-11-11",
+      "goals": [
+        {
+          "goalId": "goal_mjaet8k8_u",
+          "label": "Thức dậy lúc 6:30",
+          "category": "bedtime",
+          "achieved": false
+        },
+        {
+          "goalId": "goal_mjaet8k9_v",
+          "label": "Không uống cà phê sau 15:00",
+          "category": "windDown",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaet8ka_w",
+          "label": "Viết nhật ký 5 phút",
+          "category": "relaxation",
+          "achieved": false
+        }
+      ],
+      "goalsSetAt": "2026-11-11T14:27:00.000Z",
+      "checkInCompletedAt": "2026-11-11T23:39:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "23:47",
+      "actualWakeTime": "06:34"
+    },
+    "2026-11-12": {
+      "date": "2026-11-12",
+      "goals": [
+        {
+          "goalId": "goal_mjaet9c0_x",
+          "label": "Đi ngủ trước 23:30",
+          "category": "bedtime",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaet9c1_y",
+          "label": "Không uống cà phê sau 15:00",
+          "category": "windDown",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaet9c2_z",
+          "label": "Thức dậy lúc 6:30",
+          "category": "bedtime",
+          "achieved": true
+        }
+      ],
+      "goalsSetAt": "2026-11-16T13:29:00.000Z",
+      "checkInCompletedAt": "2026-11-16T13:29:00.000Z",
+      "source": "backfilled",
+      "plannedBedtime": null,
+      "plannedWakeTime": null,
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "23:13",
+      "actualWakeTime": "06:25"
+    },
+    "2026-11-13": {
+      "date": "2026-11-13",
+      "goals": [
+        {
+          "goalId": "goal_mjaeta3s_10",
+          "label": "Thức dậy lúc 6:30",
+          "category": "bedtime",
+          "achieved": false
+        },
+        {
+          "goalId": "goal_mjaeta3t_11",
+          "label": "Viết nhật ký 5 phút",
+          "category": "relaxation",
+          "achieved": true
+        }
+      ],
+      "goalsSetAt": "2026-11-13T14:28:00.000Z",
+      "checkInCompletedAt": "2026-11-14T01:58:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "00:18",
+      "actualWakeTime": "08:09"
+    },
+    "2026-11-14": {
+      "date": "2026-11-14",
+      "goals": [
+        {
+          "goalId": "goal_mjaetavk_12",
+          "label": "Lên giường vào 23:15",
+          "category": "bedtime",
+          "achieved": false
+        },
+        {
+          "goalId": "goal_mjaetavl_13",
+          "label": "Uống một cốc nước ấm",
+          "category": "custom",
+          "achieved": false
+        },
+        {
+          "goalId": "goal_mjaetavm_14",
+          "label": "Đi ngủ trước 23:30",
+          "category": "bedtime",
+          "achieved": false
+        }
+      ],
+      "goalsSetAt": "2026-11-14T14:25:00.000Z",
+      "checkInCompletedAt": "2026-11-15T01:47:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "00:01",
+      "actualWakeTime": "08:07"
+    },
+    "2026-11-15": {
+      "date": "2026-11-15",
+      "goals": [
+        {
+          "goalId": "goal_mjaetbnc_15",
+          "label": "Lên giường vào 23:15",
+          "category": "bedtime",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaetbnd_16",
+          "label": "Không uống cà phê sau 15:00",
+          "category": "windDown",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaetbne_17",
+          "label": "Tập giãn cơ 10 phút trước khi ngủ",
+          "category": "relaxation",
+          "achieved": true
+        }
+      ],
+      "goalsSetAt": "2026-11-15T13:49:00.000Z",
+      "checkInCompletedAt": "2026-11-16T00:12:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "23:30",
+      "actualWakeTime": "06:33"
+    },
+    "2026-11-16": {
+      "date": "2026-11-16",
+      "goals": [
+        {
+          "goalId": "goal_mjaetcf4_18",
+          "label": "Đi ngủ trước 23:30",
+          "category": "bedtime",
+          "achieved": false
+        },
+        {
+          "goalId": "goal_mjaetcf5_19",
+          "label": "Lên giường vào 23:15",
+          "category": "bedtime",
+          "achieved": true
+        }
+      ],
+      "goalsSetAt": "2026-11-16T15:04:00.000Z",
+      "checkInCompletedAt": "2026-11-17T00:05:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "23:48",
+      "actualWakeTime": "06:33"
+    },
+    "2026-11-17": {
+      "date": "2026-11-17",
+      "goals": [
+        {
+          "goalId": "goal_mjaetd6w_1a",
+          "label": "Lên giường vào 23:15",
+          "category": "bedtime",
+          "achieved": false
+        },
+        {
+          "goalId": "goal_mjaetd6x_1b",
+          "label": "Đi ngủ trước 23:30",
+          "category": "bedtime",
+          "achieved": false
+        }
+      ],
+      "goalsSetAt": "2026-11-17T13:55:00.000Z",
+      "checkInCompletedAt": "2026-11-17T23:52:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "23:22",
+      "actualWakeTime": "06:30"
+    },
+    "2026-11-19": {
+      "date": "2026-11-19",
+      "goals": [
+        {
+          "goalId": "goal_mjaeteqg_1c",
+          "label": "Đi ngủ trước 23:30",
+          "category": "bedtime",
+          "achieved": false
+        },
+        {
+          "goalId": "goal_mjaeteqh_1d",
+          "label": "Thức dậy lúc 6:30",
+          "category": "bedtime",
+          "achieved": false
+        },
+        {
+          "goalId": "goal_mjaeteqi_1e",
+          "label": "Tắt toàn bộ thiết bị điện tử 30 phút trước khi đi ngủ",
+          "category": "windDown",
+          "achieved": false
+        }
+      ],
+      "goalsSetAt": "2026-11-19T14:12:00.000Z",
+      "checkInCompletedAt": "2026-11-20T00:13:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "23:30",
+      "actualWakeTime": "06:35"
+    },
+    "2026-11-20": {
+      "date": "2026-11-20",
+      "goals": [
+        {
+          "goalId": "goal_mjaetfi8_1f",
+          "label": "Đi ngủ trước 23:30",
+          "category": "bedtime",
+          "achieved": false
+        },
+        {
+          "goalId": "goal_mjaetfi9_1g",
+          "label": "Không xem điện thoại trên giường",
+          "category": "custom",
+          "achieved": true
+        }
+      ],
+      "goalsSetAt": "2026-11-21T13:47:00.000Z",
+      "checkInCompletedAt": "2026-11-21T13:47:00.000Z",
+      "source": "backfilled",
+      "plannedBedtime": null,
+      "plannedWakeTime": null,
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "00:36",
+      "actualWakeTime": "07:32"
+    },
+    "2026-11-21": {
+      "date": "2026-11-21",
+      "goals": [
+        {
+          "goalId": "goal_mjaetga0_1h",
+          "label": "Thức dậy lúc 6:30",
+          "category": "bedtime",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaetga1_1i",
+          "label": "Không xem điện thoại trên giường",
+          "category": "custom",
+          "achieved": false
+        },
+        {
+          "goalId": "goal_mjaetga2_1j",
+          "label": "Tập hít thở hoặc thiền định trong 5 phút trước khi đi ngủ",
+          "category": "relaxation",
+          "achieved": true
+        }
+      ],
+      "goalsSetAt": "2026-11-21T14:20:00.000Z",
+      "checkInCompletedAt": "2026-11-22T00:54:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "00:23",
+      "actualWakeTime": "07:49"
+    },
+    "2026-11-22": {
+      "date": "2026-11-22",
+      "goals": [
+        {
+          "goalId": "goal_mjaeth1s_1k",
+          "label": "Lên giường vào 23:15",
+          "category": "bedtime",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaeth1t_1l",
+          "label": "Dọn bàn học trước khi ngủ",
+          "category": "windDown",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaeth1u_1m",
+          "label": "Tập giãn cơ 10 phút trước khi ngủ",
+          "category": "relaxation",
+          "achieved": true
+        }
+      ],
+      "goalsSetAt": "2026-11-22T14:18:00.000Z",
+      "checkInCompletedAt": "2026-11-22T23:29:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "23:17",
+      "actualWakeTime": "06:25"
+    },
+    "2026-11-23": {
+      "date": "2026-11-23",
+      "goals": [
+        {
+          "goalId": "goal_mjaethtk_1n",
+          "label": "Đi ngủ trước 23:30",
+          "category": "bedtime",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaethtl_1o",
+          "label": "Không uống cà phê sau 15:00",
+          "category": "windDown",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaethtm_1p",
+          "label": "Viết nhật ký 5 phút",
+          "category": "relaxation",
+          "achieved": true
+        }
+      ],
+      "goalsSetAt": "2026-11-23T14:44:00.000Z",
+      "checkInCompletedAt": "2026-11-24T00:22:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "23:29",
+      "actualWakeTime": "06:33"
+    },
+    "2026-11-25": {
+      "date": "2026-11-25",
+      "goals": [
+        {
+          "goalId": "goal_mjaetjd4_1q",
+          "label": "Đi ngủ trước 23:30",
+          "category": "bedtime",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaetjd5_1r",
+          "label": "Tập hít thở hoặc thiền định trong 5 phút trước khi đi ngủ",
+          "category": "relaxation",
+          "achieved": true
+        }
+      ],
+      "goalsSetAt": "2026-11-25T14:37:00.000Z",
+      "checkInCompletedAt": "2026-11-25T23:37:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "23:28",
+      "actualWakeTime": "06:27"
+    },
+    "2026-11-26": {
+      "date": "2026-11-26",
+      "goals": [
+        {
+          "goalId": "goal_mjaetk4w_1s",
+          "label": "Đi ngủ trước 23:30",
+          "category": "bedtime",
+          "achieved": false
+        },
+        {
+          "goalId": "goal_mjaetk4x_1t",
+          "label": "Uống một cốc nước ấm",
+          "category": "custom",
+          "achieved": false
+        }
+      ],
+      "goalsSetAt": "2026-11-26T15:15:00.000Z",
+      "checkInCompletedAt": "2026-11-27T00:03:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "23:30",
+      "actualWakeTime": "06:26"
+    },
+    "2026-11-27": {
+      "date": "2026-11-27",
+      "goals": [
+        {
+          "goalId": "goal_mjaetkwo_1u",
+          "label": "Đi ngủ trước 23:30",
+          "category": "bedtime",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaetkwp_1v",
+          "label": "Tập hít thở hoặc thiền định trong 5 phút trước khi đi ngủ",
+          "category": "relaxation",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaetkwq_1w",
+          "label": "Tập giãn cơ 10 phút trước khi ngủ",
+          "category": "relaxation",
+          "achieved": true
+        }
+      ],
+      "goalsSetAt": "2026-11-28T05:53:00.000Z",
+      "checkInCompletedAt": "2026-11-28T05:53:00.000Z",
+      "source": "backfilled",
+      "plannedBedtime": null,
+      "plannedWakeTime": null,
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "00:32",
+      "actualWakeTime": "07:56"
+    },
+    "2026-11-28": {
+      "date": "2026-11-28",
+      "goals": [
+        {
+          "goalId": "goal_mjaetlog_1x",
+          "label": "Đi ngủ trước 23:30",
+          "category": "bedtime",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaetloh_1y",
+          "label": "Uống một cốc nước ấm",
+          "category": "custom",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaetloi_1z",
+          "label": "Tập hít thở hoặc thiền định trong 5 phút trước khi đi ngủ",
+          "category": "relaxation",
+          "achieved": true
+        }
+      ],
+      "goalsSetAt": "2026-11-28T14:12:00.000Z",
+      "checkInCompletedAt": "2026-11-29T01:08:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "00:36",
+      "actualWakeTime": "07:37"
+    },
+    "2026-11-29": {
+      "date": "2026-11-29",
+      "goals": [
+        {
+          "goalId": "goal_mjaetmg8_20",
+          "label": "Thức dậy lúc 6:30",
+          "category": "bedtime",
+          "achieved": false
+        },
+        {
+          "goalId": "goal_mjaetmg9_21",
+          "label": "Đọc 10 trang sách trước khi ngủ",
+          "category": "windDown",
+          "achieved": false
+        }
+      ],
+      "goalsSetAt": "2026-11-29T13:45:00.000Z",
+      "checkInCompletedAt": "2026-11-29T23:55:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "23:51",
+      "actualWakeTime": "06:30"
+    },
+    "2026-11-30": {
+      "date": "2026-11-30",
+      "goals": [
+        {
+          "goalId": "goal_mjaetn80_22",
+          "label": "Thức dậy lúc 6:30",
+          "category": "bedtime",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaetn81_23",
+          "label": "Không xem điện thoại trên giường",
+          "category": "custom",
+          "achieved": false
+        }
+      ],
+      "goalsSetAt": "2026-11-30T14:22:00.000Z",
+      "checkInCompletedAt": "2026-12-01T00:11:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "23:30",
+      "actualWakeTime": "06:34"
+    },
+    "2026-12-02": {
+      "date": "2026-12-02",
+      "goals": [
+        {
+          "goalId": "goal_mjaetork_24",
+          "label": "Lên giường vào 23:15",
+          "category": "bedtime",
+          "achieved": false
+        },
+        {
+          "goalId": "goal_mjaetorl_25",
+          "label": "Đi ngủ trước 23:30",
+          "category": "bedtime",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaetorm_26",
+          "label": "Thức dậy lúc 6:30",
+          "category": "bedtime",
+          "achieved": true
+        }
+      ],
+      "goalsSetAt": "2026-12-02T14:47:00.000Z",
+      "checkInCompletedAt": "2026-12-03T00:03:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "23:30",
+      "actualWakeTime": "06:28"
+    },
+    "2026-12-03": {
+      "date": "2026-12-03",
+      "goals": [
+        {
+          "goalId": "goal_mjaetpjc_27",
+          "label": "Đi ngủ trước 23:30",
+          "category": "bedtime",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaetpjd_28",
+          "label": "Thức dậy lúc 6:30",
+          "category": "bedtime",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaetpje_29",
+          "label": "Lên giường vào 23:15",
+          "category": "bedtime",
+          "achieved": true
+        }
+      ],
+      "goalsSetAt": "2026-12-03T14:09:00.000Z",
+      "checkInCompletedAt": "2026-12-04T00:02:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "23:20",
+      "actualWakeTime": "06:30"
+    },
+    "2026-12-04": {
+      "date": "2026-12-04",
+      "goals": [
+        {
+          "goalId": "goal_mjaetqb4_2a",
+          "label": "Lên giường vào 23:15",
+          "category": "bedtime",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaetqb5_2b",
+          "label": "Đi ngủ trước 23:30",
+          "category": "bedtime",
+          "achieved": false
+        },
+        {
+          "goalId": "goal_mjaetqb6_2c",
+          "label": "Uống một cốc nước ấm",
+          "category": "custom",
+          "achieved": true
+        }
+      ],
+      "goalsSetAt": "2026-12-06T05:10:00.000Z",
+      "checkInCompletedAt": "2026-12-06T05:10:00.000Z",
+      "source": "backfilled",
+      "plannedBedtime": null,
+      "plannedWakeTime": null,
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "00:20",
+      "actualWakeTime": "07:52"
+    },
+    "2026-12-05": {
+      "date": "2026-12-05",
+      "goals": [
+        {
+          "goalId": "goal_mjaetr2w_2d",
+          "label": "Đi ngủ trước 23:30",
+          "category": "bedtime",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaetr2x_2e",
+          "label": "Không xem điện thoại trên giường",
+          "category": "custom",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaetr2y_2f",
+          "label": "Lên giường vào 23:15",
+          "category": "bedtime",
+          "achieved": true
+        }
+      ],
+      "goalsSetAt": "2026-12-05T14:09:00.000Z",
+      "checkInCompletedAt": "2026-12-06T00:35:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "00:43",
+      "actualWakeTime": "07:32"
+    },
+    "2026-12-06": {
+      "date": "2026-12-06",
+      "goals": [
+        {
+          "goalId": "goal_mjaetruo_2g",
+          "label": "Lên giường vào 23:15",
+          "category": "bedtime",
+          "achieved": false
+        },
+        {
+          "goalId": "goal_mjaetrup_2h",
+          "label": "Không uống cà phê sau 15:00",
+          "category": "windDown",
+          "achieved": false
+        }
+      ],
+      "goalsSetAt": "2026-12-06T14:46:00.000Z",
+      "checkInCompletedAt": "2026-12-06T23:36:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "23:26",
+      "actualWakeTime": "06:30"
+    },
+    "2026-12-08": {
+      "date": "2026-12-08",
+      "goals": [
+        {
+          "goalId": "goal_mjaette8_2i",
+          "label": "Lên giường vào 23:15",
+          "category": "bedtime",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaette9_2j",
+          "label": "Tập hít thở hoặc thiền định trong 5 phút trước khi đi ngủ",
+          "category": "relaxation",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaettea_2k",
+          "label": "Uống một cốc nước ấm",
+          "category": "custom",
+          "achieved": true
+        }
+      ],
+      "goalsSetAt": "2026-12-08T14:15:00.000Z",
+      "checkInCompletedAt": "2026-12-09T00:13:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "23:11",
+      "actualWakeTime": "06:30"
+    },
+    "2026-12-09": {
+      "date": "2026-12-09",
+      "goals": [
+        {
+          "goalId": "goal_mjaetu60_2l",
+          "label": "Thức dậy lúc 6:30",
+          "category": "bedtime",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaetu61_2m",
+          "label": "Tập hít thở hoặc thiền định trong 5 phút trước khi đi ngủ",
+          "category": "relaxation",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaetu62_2n",
+          "label": "Dọn bàn học trước khi ngủ",
+          "category": "windDown",
+          "achieved": true
+        }
+      ],
+      "goalsSetAt": "2026-12-09T14:33:00.000Z",
+      "checkInCompletedAt": "2026-12-10T00:32:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "23:18",
+      "actualWakeTime": "06:34"
+    },
+    "2026-12-10": {
+      "date": "2026-12-10",
+      "goals": [
+        {
+          "goalId": "goal_mjaetuxs_2o",
+          "label": "Đi ngủ trước 23:30",
+          "category": "bedtime",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaetuxt_2p",
+          "label": "Uống một cốc nước ấm",
+          "category": "custom",
+          "achieved": true
+        }
+      ],
+      "goalsSetAt": "2026-12-12T02:05:00.000Z",
+      "checkInCompletedAt": "2026-12-12T02:05:00.000Z",
+      "source": "backfilled",
+      "plannedBedtime": null,
+      "plannedWakeTime": null,
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "23:15",
+      "actualWakeTime": "06:33"
+    },
+    "2026-12-11": {
+      "date": "2026-12-11",
+      "goals": [
+        {
+          "goalId": "goal_mjaetvpk_2q",
+          "label": "Lên giường vào 23:15",
+          "category": "bedtime",
+          "achieved": false
+        },
+        {
+          "goalId": "goal_mjaetvpl_2r",
+          "label": "Tập hít thở hoặc thiền định trong 5 phút trước khi đi ngủ",
+          "category": "relaxation",
+          "achieved": false
+        },
+        {
+          "goalId": "goal_mjaetvpm_2s",
+          "label": "Tập giãn cơ 10 phút trước khi ngủ",
+          "category": "relaxation",
+          "achieved": false
+        }
+      ],
+      "goalsSetAt": "2026-12-11T14:14:00.000Z",
+      "checkInCompletedAt": "2026-12-12T00:55:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "00:33",
+      "actualWakeTime": "07:40"
+    },
+    "2026-12-12": {
+      "date": "2026-12-12",
+      "goals": [
+        {
+          "goalId": "goal_mjaetwhc_2t",
+          "label": "Lên giường vào 23:15",
+          "category": "bedtime",
+          "achieved": false
+        },
+        {
+          "goalId": "goal_mjaetwhd_2u",
+          "label": "Không xem điện thoại trên giường",
+          "category": "custom",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaetwhe_2v",
+          "label": "Tập giãn cơ 10 phút trước khi ngủ",
+          "category": "relaxation",
+          "achieved": true
+        }
+      ],
+      "goalsSetAt": "2026-12-12T14:28:00.000Z",
+      "checkInCompletedAt": "2026-12-13T00:57:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "00:06",
+      "actualWakeTime": "07:40"
+    },
+    "2026-12-14": {
+      "date": "2026-12-14",
+      "goals": [
+        {
+          "goalId": "goal_mjaety0w_2w",
+          "label": "Lên giường vào 23:15",
+          "category": "bedtime",
+          "achieved": false
+        },
+        {
+          "goalId": "goal_mjaety0x_2x",
+          "label": "Thức dậy lúc 6:30",
+          "category": "bedtime",
+          "achieved": false
+        },
+        {
+          "goalId": "goal_mjaety0y_2y",
+          "label": "Không xem điện thoại trên giường",
+          "category": "custom",
+          "achieved": false
+        }
+      ],
+      "goalsSetAt": "2026-12-14T14:33:00.000Z",
+      "checkInCompletedAt": "2026-12-15T00:08:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "23:27",
+      "actualWakeTime": "06:30"
+    },
+    "2026-12-15": {
+      "date": "2026-12-15",
+      "goals": [
+        {
+          "goalId": "goal_mjaetyso_2z",
+          "label": "Đi ngủ trước 23:30",
+          "category": "bedtime",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaetysp_30",
+          "label": "Tập giãn cơ 10 phút trước khi ngủ",
+          "category": "relaxation",
+          "achieved": false
+        },
+        {
+          "goalId": "goal_mjaetysq_31",
+          "label": "Lên giường vào 23:15",
+          "category": "bedtime",
+          "achieved": true
+        }
+      ],
+      "goalsSetAt": "2026-12-15T14:29:00.000Z",
+      "checkInCompletedAt": "2026-12-16T00:28:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "23:20",
+      "actualWakeTime": "06:33"
+    },
+    "2026-12-16": {
+      "date": "2026-12-16",
+      "goals": [
+        {
+          "goalId": "goal_mjaetzkg_32",
+          "label": "Lên giường vào 23:15",
+          "category": "bedtime",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaetzkh_33",
+          "label": "Tập giãn cơ 10 phút trước khi ngủ",
+          "category": "relaxation",
+          "achieved": false
+        }
+      ],
+      "goalsSetAt": "2026-12-16T15:06:00.000Z",
+      "checkInCompletedAt": "2026-12-17T00:10:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "23:26",
+      "actualWakeTime": "06:30"
+    },
+    "2026-12-17": {
+      "date": "2026-12-17",
+      "goals": [
+        {
+          "goalId": "goal_mjaeu0c8_34",
+          "label": "Không uống cà phê sau 15:00",
+          "category": "windDown",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaeu0c9_35",
+          "label": "Không xem điện thoại trên giường",
+          "category": "custom",
+          "achieved": true
+        }
+      ],
+      "goalsSetAt": "2026-12-17T14:03:00.000Z",
+      "checkInCompletedAt": "2026-12-18T00:32:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "23:49",
+      "actualWakeTime": "06:33"
+    },
+    "2026-12-18": {
+      "date": "2026-12-18",
+      "goals": [
+        {
+          "goalId": "goal_mjaeu140_36",
+          "label": "Lên giường vào 23:15",
+          "category": "bedtime",
+          "achieved": false
+        },
+        {
+          "goalId": "goal_mjaeu141_37",
+          "label": "Không uống cà phê sau 15:00",
+          "category": "windDown",
+          "achieved": true
+        },
+        {
+          "goalId": "goal_mjaeu142_38",
+          "label": "Tắt toàn bộ thiết bị điện tử 30 phút trước khi đi ngủ",
+          "category": "windDown",
+          "achieved": true
+        }
+      ],
+      "goalsSetAt": "2026-12-18T14:16:00.000Z",
+      "checkInCompletedAt": "2026-12-19T01:33:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "00:31",
+      "actualWakeTime": "08:06"
+    },
+    "2026-12-19": {
+      "date": "2026-12-19",
+      "goals": [
+        {
+          "goalId": "goal_mjaeu1vs_39",
+          "label": "Thức dậy lúc 6:30",
+          "category": "bedtime",
+          "achieved": false
+        },
+        {
+          "goalId": "goal_mjaeu1vt_3a",
+          "label": "Không xem điện thoại trên giường",
+          "category": "custom",
+          "achieved": false
+        }
+      ],
+      "goalsSetAt": "2026-12-19T14:52:00.000Z",
+      "checkInCompletedAt": "2026-12-20T00:53:00.000Z",
+      "source": "normal",
+      "plannedBedtime": "23:30",
+      "plannedWakeTime": "06:30",
+      "sleepConfirmation": "reportedDifferent",
+      "actualBedtime": "00:12",
+      "actualWakeTime": "07:43"
+    }
+  }
+}

@@ -148,7 +148,8 @@ export function normalizeBedtimeMinutes(rawMinutes: number): number {
 }
 
 export function normalizedMinutesToTime(minutes: number): string {
-  const wrapped = ((minutes % (24 * 60)) + 24 * 60) % (24 * 60);
+  const whole = Math.round(minutes); // chart axis ticks can be fractional
+  const wrapped = ((whole % (24 * 60)) + 24 * 60) % (24 * 60);
   const hour = Math.floor(wrapped / 60);
   const minute = wrapped % 60;
   return `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;

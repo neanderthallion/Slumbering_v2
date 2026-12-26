@@ -63,7 +63,7 @@ export function LineGraph({ series, targetMinutes, averageMinutes, formatMinutes
   if (current) segments.push(current);
 
   const averageY = averageMinutes != null ? yFor(averageMinutes) : null;
-  const axisTicks = [domainMax, (domainMin + domainMax) / 2, domainMin];
+  const axisTicks = [domainMax, (domainMin + domainMax) / 2, domainMin].map(Math.round);
 
   const selected = selectedIndex != null ? points[selectedIndex] : null;
   const tooltipLeft = selected ? Math.min(Math.max(selected.x - TOOLTIP_WIDTH / 2, 0), Math.max(width - TOOLTIP_WIDTH, 0)) : 0;

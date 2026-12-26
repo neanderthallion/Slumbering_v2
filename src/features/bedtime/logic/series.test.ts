@@ -29,6 +29,13 @@ describe('normalizeBedtimeMinutes / normalizedMinutesToTime', () => {
     expect(normalizedMinutesToTime(24 * 60 + 30)).toBe('00:30');
     expect(normalizedMinutesToTime(23 * 60)).toBe('23:00');
   });
+
+  it('rounds fractional minutes (chart axis midpoints) to a valid HH:mm', () => {
+    expect(normalizedMinutesToTime(23 * 60 + 55.5)).toBe('23:56');
+    expect(normalizedMinutesToTime(24 * 60 + 45.4)).toBe('00:45');
+    expect(normalizedMinutesToTime(-5)).toBe('23:55');
+    expect(normalizedMinutesToTime(23 * 60 + 59.6)).toBe('00:00');
+  });
 });
 
 describe('windowDates', () => {
